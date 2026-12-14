@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy — Storage Analyzer</title>
+<meta name="description" content="Storage Analyzer privacy policy: local-only file metadata scanning, no uploads, no tracking, explicit consent before deletion.">
+
+<style>
+  :root {
+    color-scheme: light dark;
+
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --surface-alt: #f4f4f7;
+    --ink: #1d1d1f;
+    --ink-soft: #5c5c63;
+    --ink-faint: #86868b;
+    --line: rgba(0, 0, 0, .10);
+    --line-strong: rgba(0, 0, 0, .18);
+    --accent: #0a6cff;
+    --accent-soft: rgba(10, 108, 255, .10);
+    --safe: #e0245e;      /* product red: safe to delete */
+    --review: #c47a00;    /* product amber: review first */
+    --keep: #0f9d58;      /* product green: never touched */
+    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 32px rgba(0, 0, 0, .05);
+
+    --measure: 43rem;
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141416;
+      --surface-alt: #1b1b1f;
+      --ink: #f5f5f7;
+      --ink-soft: #b4b4bd;
+      --ink-faint: #8a8a94;
+      --line: rgba(255, 255, 255, .10);
+      --line-strong: rgba(255, 255, 255, .20);
+      --accent: #4d9bff;
+      --accent-soft: rgba(77, 155, 255, .14);
+      --safe: #ff4f7d;
+      --review: #ffb340;
+      --keep: #3ddc84;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 18px 44px rgba(0, 0, 0, .45);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Product color bar: red = safe to delete, amber = review, green = keep. */
+  .stripe { display: flex; height: 4px; }
+  .stripe span { flex: 1; }
+  .stripe .r { background: var(--safe); }
+  .stripe .a { background: var(--review); }
+  .stripe .g { background: var(--keep); }
+
+  .page {
+    max-width: calc(var(--measure) + 4rem);
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead img {
+    width: 56px; height: 56px;
+    border-radius: 13px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 6px 18px rgba(0, 0, 0, .12);
+    flex: none;
+  }
+  .masthead .name {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .masthead .kind {
+    margin: .15rem 0 0;
+    font-size: .8125rem;
+    color: var(--ink-faint);
+    letter-spacing: .01em;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    font-weight: 750;
+    margin: 2.5rem 0 .75rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.25rem;
+    margin: 0 0 1.75rem;
+    font-size: .875rem;
+    color: var(--ink-faint);
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 2.25rem;
+    max-width: 38rem;
+  }
+
+  /* ---------- short version ---------- */
+  .tldr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow: var(--shadow);
+    margin: 0 0 3rem;
+  }
+  .tldr h2 {
+    border-top: 0;
+    padding-top: 0;
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 .9rem;
+  }
+  .tldr ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .85rem;
+  }
+  .tldr li {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: .7rem;
+    font-size: .9688rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .tldr li strong { color: var(--ink); font-weight: 600; }
+  .tldr .dot {
+    width: .6rem; height: .6rem;
+    margin-top: .45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .tldr li:nth-child(2) .dot { background: var(--safe); }
+  .tldr li:nth-child(3) .dot { background: var(--review); }
+  .tldr li:nth-child(4) .dot { background: var(--keep); }
+
+  /* ---------- sections ---------- */
+  section { margin: 0 0 2.75rem; scroll-margin-top: 1.5rem; }
+
+  h2 {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    font-weight: 650;
+    margin: 0 0 .85rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+  section:first-of-type h2 { border-top: 0; padding-top: 0; }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -.005em;
+    margin: 1.5rem 0 .5rem;
+  }
+
+  p { margin: 0 0 1rem; }
+  p:last-child, ul:last-child, table:last-child { margin-bottom: 0; }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    padding-bottom: .5px;
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ul.plain, ol.plain { margin: 0 0 1rem; padding-left: 1.25rem; }
+  ul.plain li, ol.plain li { margin: 0 0 .45rem; padding-left: .15rem; }
+  ul.plain li::marker { color: var(--ink-faint); }
+
+  strong { font-weight: 650; }
+
+  /* ---------- table ---------- */
+  .table-wrap {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    margin: 0 0 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9063rem;
+    line-height: 1.45;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+    font-weight: 600;
+    background: var(--surface-alt);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td:last-child { white-space: nowrap; }
+  .yes { color: var(--safe); font-weight: 600; }
+  .no  { color: var(--keep); font-weight: 600; }
+
+  /* ---------- callout ---------- */
+  .callout {
+    display: grid;
+    grid-template-columns: 2px 1fr;
+    gap: 1rem;
+    background: var(--accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0;
+    font-size: .9375rem;
+    color: var(--ink-soft);
+  }
+  .callout::before { content: ""; background: var(--accent); border-radius: 2px; }
+  .callout strong { color: var(--ink); }
+
+  /* color legend — the same mapping the app uses */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1.25rem 0 0;
+  }
+  .legend div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .75rem .85rem;
+    background: var(--surface);
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .legend b {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8125rem;
+    color: var(--ink);
+    font-weight: 650;
+    margin-bottom: .2rem;
+  }
+  .legend i {
+    width: .5rem; height: .5rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .legend .safe i { background: var(--safe); }
+  .legend .review i { background: var(--review); }
+  .legend .keep i { background: var(--keep); }
+
+  /* ---------- legal block ---------- */
+  .legal {
+    font-size: .875rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .legal p { margin-bottom: .9rem; }
+
+  /* ---------- contact card ---------- */
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow);
+    font-size: .9375rem;
+  }
+  .contact p { margin: 0 0 .95rem; }
+  .contact p:last-child { margin-bottom: 0; }
+  .contact .label {
+    display: block;
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: .15rem;
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .8125rem;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.5rem;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 620px) {
+    .page { padding: 2.25rem 1.25rem 3.5rem; }
+    .masthead img { width: 48px; height: 48px; border-radius: 11px; }
+    .legend { grid-template-columns: 1fr; }
+    table { font-size: .8438rem; }
+    th, td { padding: .7rem .75rem; }
+    td:last-child { white-space: normal; }
+    .table-wrap { overflow-x: auto; }
+    table { min-width: 30rem; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --ink: #000; --ink-soft: #333; --ink-faint: #555; --line: rgba(0,0,0,.15); }
+    .page { padding: 0; max-width: none; }
+    .tldr, .contact, .table-wrap { box-shadow: none; }
+    a { color: #000; border-bottom: 0; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true">
+  <span class="r"></span><span class="a"></span><span class="g"></span>
+</div>
+
+<main class="page">
+
+  <header class="masthead">
+    <img src="data:image/png;base64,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" width="56" height="56" alt="Storage Analyzer app icon">
+    <div>
+      <p class="name">Storage Analyzer</p>
+      <p class="kind">Disk space utility for macOS</p>
+    </div>
+  </header>
+
+  <h1>Privacy Policy</h1>
+
+  <p class="meta">
+    <span>Effective date: December 14, 2026</span>
+    <span>Applies to: Storage Analyzer for macOS, version 1.0.1 and later</span>
+  </p>
+
+  <p class="lede">
+    Storage Analyzer measures how much space your files take up and helps you remove
+    the ones you no longer need. Every scan runs on your Mac. The app does not upload
+    your files, your file names, or anything derived from them.
+  </p>
+
+  <aside class="tldr" aria-labelledby="tldr-title">
+    <h2 id="tldr-title">The short version</h2>
+    <ul>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>Scanning and analysis happen locally.</strong> There is no server, no account, and no sync.</span>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>We read file metadata, never file contents.</strong> Names, sizes, dates, and types — not what is inside your documents, photos, or messages.</span>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>Nothing is uploaded.</strong> No analytics, no tracking, no advertising, no third-party SDKs.</span>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>Nothing is deleted without you.</strong> Every removal is confirmed first, and folders are rescanned before they are cleaned.</span>
+      </li>
+    </ul>
+  </aside>
+
+  <section id="who-we-are">
+    <h2>1. Who we are</h2>
+    <p>
+      Storage Analyzer is published by <strong>JIAHUA YANG</strong>, located at
+      No. 2 Lane 6 Xishi Street Xiaoguwei Subdistrict Panyu, Guangzhou, China (“we”, “us”). We are the data controller for
+      any personal data described in this policy. You can reach us at
+      <a href="mailto:yangjiahua0809@icloud.com">yangjiahua0809@icloud.com</a>.
+    </p>
+    <p>
+      This policy covers the Storage Analyzer macOS application distributed through the
+      Mac App Store and any direct-download build of the same app, together with this
+      website. It does not cover Apple’s own collection of data through the App Store or
+      macOS; those practices are described in Apple’s privacy policy.
+    </p>
+  </section>
+
+  <section id="what-the-app-does">
+    <h2>2. What the app does</h2>
+    <p>
+      When you start a scan, Storage Analyzer walks the folder you selected — by default
+      your home folder — and records the size of every item it finds. It then groups those
+      items into three bands so you can decide what to do:
+    </p>
+
+    <div class="legend" role="list">
+      <div class="safe" role="listitem"><b><i aria-hidden="true"></i>Safe to delete</b>Cache, logs, and temporary files that apps rebuild automatically.</div>
+      <div class="review" role="listitem"><b><i aria-hidden="true"></i>Review</b>Your own data, downloads, and dependencies. Moved to the Trash, not erased.</div>
+      <div class="keep" role="listitem"><b><i aria-hidden="true"></i>Keep</b>System files, credentials, and anything the cleaner will never touch.</div>
+    </div>
+
+    <div class="callout">
+      <span>
+        <strong>The scan is read-only.</strong> Browsing, sorting, and expanding the results
+        never changes a file. The app only writes when you confirm a cleanup, and only to
+        the items you selected.
+      </span>
+    </div>
+  </section>
+
+  <section id="on-device">
+    <h2>3. What is processed on your device</h2>
+    <p>
+      The table below lists everything the app reads. All of it stays in memory for the
+      duration of the scan and is discarded when you quit the app or start a new scan.
+      None of it is written to a database, uploaded, or shared.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Data processed locally and whether it leaves the device</caption>
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">Why</th>
+            <th scope="col">Leaves your Mac?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>File and folder names, and their paths</td>
+            <td>To show what is taking up space and where it lives</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Sizes, item counts, and directory structure</td>
+            <td>To total up each folder and rank the biggest items</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>File types and extensions</td>
+            <td>To apply the right safety rule to each item</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Modification dates and symbolic-link targets</td>
+            <td>To avoid double-counting and to explain what an item is</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Disk capacity and free space</td>
+            <td>To draw the disk overview</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Cleanup results (what was deleted, skipped, or failed)</td>
+            <td>To report the outcome to you</td>
+            <td class="no">No</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The app does not open, parse, or index the contents of your files. It does not read
+      the text of documents, the pixels of images, the contents of email or messages, or
+      the data inside archives.
+    </p>
+  </section>
+
+  <section id="never-collect">
+    <h2>4. What we never collect</h2>
+    <ul class="plain">
+      <li>File contents of any kind.</li>
+      <li>Your name, email address, or postal address — the app has no account system.</li>
+      <li>Device identifiers, advertising identifiers, or hardware serial numbers.</li>
+      <li>Location, contacts, calendars, camera, microphone, clipboard, or keystrokes.</li>
+      <li>Usage analytics, session recordings, crash reports, or diagnostic data sent to us.</li>
+      <li>Payment or billing details. Purchases are handled entirely by Apple.</li>
+    </ul>
+    <p>
+      The app requests no network permission and performs no network requests while
+      scanning or cleaning. It works fully offline, including on a Mac that has never been
+      connected to the internet.
+    </p>
+  </section>
+
+  <section id="permissions">
+    <h2>5. Permissions the app asks for</h2>
+    <p>
+      The Mac App Store build runs inside Apple’s App Sandbox. It holds only these
+      entitlements:
+    </p>
+    <ul class="plain">
+      <li><strong>User-selected files — read and write.</strong> Used when you pick a folder in the system open panel, so the app can scan it and, later, clean items inside it.</li>
+      <li><strong>Downloads folder — read and write.</strong> Used because Downloads is the default starting point for a scan and a common cleanup target.</li>
+    </ul>
+    <p>
+      The app does not request Full Disk Access, Accessibility, automation, or screen
+      recording permissions. It cannot read outside your home folder, and in the sandboxed
+      build it can only read the folders you have explicitly chosen. Folder access granted
+      through the system panel lasts for the current session; after you quit and reopen the
+      app, you will be asked to choose a folder again.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>6. Retention, deletion, and your control</h2>
+    <p>
+      We retain nothing, because nothing reaches us. On your Mac:
+    </p>
+    <ul class="plain">
+      <li>Scan results live in memory only and disappear when you quit the app.</li>
+      <li>Cleanup history is shown for the current session and is not written to disk.</li>
+      <li>Uninstalling the app removes the application and its container. No copy of your data is left behind by us.</li>
+    </ul>
+    <p>
+      Deletion inside the app behaves differently by color, and the difference is enforced
+      by the cleanup engine, not just by the interface:
+    </p>
+    <ul class="plain">
+      <li><strong>Red — Safe to delete</strong> items are removed immediately and cannot be recovered.</li>
+      <li><strong>Amber — Review</strong> items are moved to the macOS Trash and can be restored until you empty it.</li>
+      <li><strong>Green — Keep</strong> items are read-only. The cleaner refuses to touch them, even if they sit inside a folder you selected; the whole folder is skipped instead.</li>
+    </ul>
+    <p>
+      Before a folder is cleaned, the app rescans it and re-applies the rules. If anything
+      protected is found inside, the folder is skipped rather than partially deleted.
+    </p>
+  </section>
+
+  <section id="sharing">
+    <h2>7. Sharing and sale of data</h2>
+    <p>
+      We do not sell, rent, trade, or share personal data, because we do not collect any.
+      There are no advertising partners, data brokers, or analytics providers involved in
+      the app. We would disclose information only if compelled by a valid legal order — and
+      in practice there is no stored data to disclose.
+    </p>
+  </section>
+
+  <section id="security">
+    <h2>8. Security</h2>
+    <p>
+      Because processing happens entirely on your device, there is no server holding your
+      file data and no database that could be breached. The app is sandboxed by macOS,
+      signed, and notarized, and it only receives the folder access you grant through the
+      system panel. You remain responsible for the security of your own Mac, including your
+      login password, FileVault, and backups.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2>9. Children’s privacy</h2>
+    <p>
+      Storage Analyzer is a general-purpose utility and is not directed at children under
+      13 (or the minimum age required in your country). We do not knowingly collect personal
+      data from anyone, including children. If you believe a child has provided us with
+      personal data, contact us and we will confirm that we hold none.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2>10. Your privacy rights</h2>
+    <p>
+      Depending on where you live, you may have rights under laws such as the GDPR, the
+      UK GDPR, or the CCPA/CPRA — including the right to access, correct, delete, or port
+      personal data, to object to processing, and to lodge a complaint with a supervisory
+      authority.
+    </p>
+    <p>
+      We do not collect or store personal data through the app, so in most cases there is
+      nothing for us to export or erase. If you believe we hold data about you, write to
+      <a href="mailto:yangjiahua0809@icloud.com">yangjiahua0809@icloud.com</a> and we will
+      investigate and respond within the period required by applicable law. We will never
+      charge you for exercising these rights, and we will not discriminate against you for
+      doing so.
+    </p>
+  </section>
+
+  <section id="apple">
+    <h2>11. Apple and the Mac App Store</h2>
+    <p>
+      If you obtained the app from the Mac App Store, Apple processes the download,
+      purchase, and any refund under Apple’s terms. Apple may also collect crash logs and
+      usage statistics according to the privacy settings on your Mac; that data goes to
+      Apple, not to us, and we do not receive it in a form that identifies you.
+    </p>
+    <p>
+      Apple is not a party to this policy and has no responsibility for the app’s handling
+      of your data. Apple is, however, a third-party beneficiary of the disclaimers in
+      section 13 and may enforce them.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>12. Changes to this policy</h2>
+    <p>
+      We may update this policy when the app changes — for example, if a new feature
+      processes different data. The effective date at the top will change, and material
+      changes will be noted in the app’s release notes before the new version ships. If a
+      change would expand what the app collects or sends off your Mac, it will require your
+      explicit opt-in first.
+    </p>
+    <p>
+      Continuing to use the app after a policy update means you accept the updated policy.
+      If you do not, you can stop using the app and delete it.
+    </p>
+  </section>
+
+  <section id="disclaimer">
+    <h2>13. Disclaimer and limitation of liability</h2>
+    <div class="legal">
+      <p>
+        The app is provided “as is” and “as available”, without warranties of any kind,
+        whether express, implied, or statutory, including any implied warranties of
+        merchantability, fitness for a particular purpose, accuracy, and
+        non-infringement. We do not warrant that the app will be uninterrupted, error-free,
+        or free of harmful components, or that its size estimates will match the figures
+        reported by macOS or any other tool.
+      </p>
+      <p>
+        You are responsible for reviewing what you select before you confirm a cleanup.
+        Items marked safe to delete are removed permanently and cannot be recovered. We are
+        not liable for any loss of data, loss of profits, loss of goodwill, business
+        interruption, or any indirect, incidental, special, consequential, or punitive
+        damages arising out of or related to your use of, or inability to use, the app,
+        even if we have been advised of the possibility of such damages.
+      </p>
+      <p>
+        To the maximum extent permitted by law, our total aggregate liability for any claim
+        arising out of or relating to the app or this policy is limited to the amount you
+        paid for the app in the twelve months before the claim arose. Some jurisdictions do
+        not allow the exclusion of certain warranties or the limitation of certain damages,
+        so some of the above may not apply to you. Nothing in this policy limits liability
+        that cannot be limited by law, including for death or personal injury caused by
+        negligence, or for fraud.
+      </p>
+      <p>
+        This policy is governed by the laws of the People’s Republic of China, without regard to its
+        conflict-of-law rules. Mandatory consumer-protection rules of your country of
+        residence still apply.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>14. Contact</h2>
+    <div class="contact">
+      <p>
+        <span class="label">Privacy questions and data requests</span>
+        <a href="mailto:yangjiahua0809@icloud.com">yangjiahua0809@icloud.com</a>
+      </p>
+      <p>
+        <span class="label">Product support</span>
+        <a href="mailto:yangjiahua0809@icloud.com">yangjiahua0809@icloud.com</a>
+      </p>
+      <p>
+        <span class="label">Postal address</span>
+        JIAHUA YANG, No. 2 Lane 6 Xishi Street Xiaoguwei Subdistrict Panyu, Guangzhou, China
+      </p>
+      <p style="margin-top:.9rem;color:var(--ink-faint);font-size:.8125rem">
+        We aim to reply to privacy requests within 30 days. If you are in the EEA or the
+        UK, you may also contact your local data-protection authority.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 JIAHUA YANG. All rights reserved.</span>
+    <span>Storage Analyzer 1.0.1 · Last updated December 14, 2026</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
